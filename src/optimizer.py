@@ -47,7 +47,7 @@ IMPORTANT RULES:
         """
         instructions = self._build_instructions(options)
 
-        user_prompt = f"""
+        user_prompt =f"""
 === ORIGINAL RESUME ===
 {resume_text}
 
@@ -57,8 +57,14 @@ IMPORTANT RULES:
 === OPTIMISATION INSTRUCTIONS ===
 {instructions}
 
+=== SCORING INSTRUCTIONS ===
+You must critically evaluate the resume against the job description.
+1. Calculate a realistic original_ats_score (0-100) for the ORIGINAL resume.
+2. Calculate a realistic ats_score (0-100) for the OPTIMIZED resume.
+3. Calculate accurate subsystem scores for the score_breakdown.
+
 === REQUIRED JSON RESPONSE FORMAT ===
-Return ONLY the following JSON (no markdown fences, no explanations outside):
+Return ONLY the following JSON (no markdown fences, no explanations outside). Ensure all scores are integers:
 
 {{
   "optimized_resume": "<full optimised resume text with line breaks as \\n>",
@@ -68,13 +74,13 @@ Return ONLY the following JSON (no markdown fences, no explanations outside):
     "missing_skills": ["Skill in JD but absent from resume"],
     "suggestions": ["Additional career tip or action item"]
   }},
-  "original_ats_score": 60,
-  "ats_score": 85,
+  "original_ats_score": <Calculate integer 0-100>,
+  "ats_score": <Calculate integer 0-100>,
   "score_breakdown": {{
-    "Keyword Match": 88,
-    "Experience Relevance": 82,
-    "Skills Alignment": 79,
-    "Formatting & Clarity": 91
+    "Keyword Match": <Calculate integer 0-100>,
+    "Experience Relevance": <Calculate integer 0-100>,
+    "Skills Alignment": <Calculate integer 0-100>,
+    "Formatting & Clarity": <Calculate integer 0-100>
   }}
 }}
 """
